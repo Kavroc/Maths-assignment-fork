@@ -1,12 +1,15 @@
 #include "Engine.h"
-
+#include "Keys.h"
+#include <bitset>
 
 // Function prototypes
 
 void myUpdate(GLFWwindow* window, double tDelta);
+void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
 
 // Global Variables
 
+std::bitset<5> keys{ 0x0 };
 
 int main(void) {
 
@@ -24,43 +27,24 @@ int main(void) {
 	// Setup game scene objects here
 	//
 
-	//addObject("player", glm::vec2(1.0f, 1.0f), glm::radians(45.0f), glm::vec2(0.5f, 1.0f), "Resources\\Textures\\mcblock01.png", TextureProperties::NearestFilterTexture());
+	addObject("player", glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), "Resources\\Textures\\player1_ship.png");
 
-	addObject("player1");
-	addObject("player2");
+	addObject("enemy", glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.75f, 0.75f), "Resources\\Textures\\alien01.png");
 
-	GameObject2D* player1Object = getObject("player1");
+	addObject("enemy", glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.75f, 0.75f), "Resources\\Textures\\alien01.png");
 
-	if (player1Object != nullptr)
-	{
-		// Update player1 here
-		player1Object->position = glm::vec2(-1.0f, 1.0f);
-		player1Object->orientation = glm::radians(30.0f);
-		player1Object->size = glm::vec2(0.5f, 1.0f);
-		player1Object->textureID = loadTexture("Resources\\Textures\\bumblebee.png");
-	}
-
-	GameObject2D* player2Object = getObject("player2");
-
-	if (player2Object != nullptr)
-	{
-		// Update player2 here
-		player2Object->position = glm::vec2(1.0f, 1.0f);
-		player2Object->orientation = glm::radians(45.0f);
-		player2Object->size = glm::vec2(0.75f, 1.5f);
-		player2Object->textureID = loadTexture("Resources\\Textures\\mcblock01.png");
-	}
+	addObject("enemy", glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.75f, 0.75f), "Resources\\Textures\\alien01.png");
 
 
-	/*GameObject2D* player = addObject("player", glm::vec2(0, 0));
-
-	player->textureID = fiLoadTexture("Resources\\Textures\\mcblock01.png");*/
 
 	//
 	// Set callback functions
 	//
 	setUpdateFunction(myUpdate);
+	setKeyboardHandler(myKeyboardHandler);
 	
+	listGameObjectKeys();
+	listObjectCounts();
 
 	// Enter main loop - this handles update and render calls
 	engineMainLoop();
@@ -72,14 +56,82 @@ int main(void) {
 	return 0;
 }
 
-float anglesPerSecond = glm::radians(45.0f);
-float playerVelocity = 2.0f;
+float enemyPhase[3] = { 0.0f, 0.0f, 0.0f };
+float enemyPhaseVelocity[3] = { glm::radians(90.0f), glm::radians(90.0f), glm::radians(90.0f) };
 
 void myUpdate(GLFWwindow* window, double tDelta)
 {
-	float player1RotationSpeed = glm::radians(90.0f);
+	GameObjectCollection enemies = getObjectCollection("enemy");
 
-	GameObject2D* player1 = getObject("player1");
+	for (int i = 0; i < enemies.objectCount; i++)
+	{
+		enemies.objectArray[i]->position.y = sinf(enemyPhase[i]); // Assume phase is stored in radians so no conversion needed
 
-	player1->orientation += glm::radians(1.0f);
+		enemyPhase[i] += enemyPhaseVelocity[i] * tDelta;
+	}
+
+	static float playerSpeed = 1.0f; // Distance per second
+
+	GameObject2D* player = getObject("player");
+
+	if (keys.test(Key::W) == true) {
+		player->position.y += playerSpeed * (float)tDelta;
+	}
+}
+
+void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods)
+{
+	// Check if the key was just pressed
+	if (action == GLFW_PRESS)
+	{
+		// Now check what key was pressed
+		switch (key)
+		{
+		case GLFW_KEY_ESCAPE:
+			// If escape was pressed, tell GLFW we want to close the window (and quit)
+			glfwSetWindowShouldClose(window, true);
+			break;
+		
+		case GLFW_KEY_W:
+			//printf("W pressed\n");
+			keys[Key::W] = true;
+			break;
+
+		case GLFW_KEY_S:
+			printf("S pressed\n");
+			break;
+
+		case GLFW_KEY_A:
+			printf("A pressed\n");
+			break;
+
+		case GLFW_KEY_D:
+			printf("D pressed\n");
+			break;
+		}
+	}
+	// If not pressed, check the key that has just been released
+	else if (action == GLFW_RELEASE)
+	{
+		// Handle key release events
+		switch (key)
+		{
+		case GLFW_KEY_W:
+			//printf("W released\n");
+			keys[Key::W] = false;
+			break;
+
+		case GLFW_KEY_S:
+			printf("S released\n");
+			break;
+
+		case GLFW_KEY_A:
+			printf("A released\n");
+			break;
+
+		case GLFW_KEY_D:
+			printf("D released\n");
+			break;
+		}
+	}
 }
