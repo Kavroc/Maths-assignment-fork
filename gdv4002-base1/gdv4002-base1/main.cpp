@@ -70,12 +70,24 @@ void myUpdate(GLFWwindow* window, double tDelta)
 		enemyPhase[i] += enemyPhaseVelocity[i] * tDelta;
 	}
 
-	static float playerSpeed = 1.0f; // Distance per second
-
 	GameObject2D* player = getObject("player");
 
+	static float playerSpeed = 1.0f; // Distance per second
+	static float playerRotation = 5.0f; // Rotation per second
+
+	float direction = exp(player->orientation);
+
 	if (keys.test(Key::W) == true) {
-		player->position.y += playerSpeed * (float)tDelta;
+		player->position += playerSpeed * (float)tDelta;
+	}
+	else if (keys.test(Key::S) == true) {
+		player->position.y -= playerSpeed * (float)tDelta;
+	}
+	else if (keys.test(Key::A) == true) {
+		player->orientation += playerRotation * (float)tDelta;
+	}
+	else if (keys.test(Key::D) == true) {
+		player->orientation -= playerRotation * (float)tDelta;
 	}
 }
 
@@ -93,20 +105,19 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			break;
 		
 		case GLFW_KEY_W:
-			//printf("W pressed\n");
 			keys[Key::W] = true;
 			break;
 
 		case GLFW_KEY_S:
-			printf("S pressed\n");
+			keys[Key::S] = true;
 			break;
 
 		case GLFW_KEY_A:
-			printf("A pressed\n");
+			keys[Key::A] = true;
 			break;
 
 		case GLFW_KEY_D:
-			printf("D pressed\n");
+			keys[Key::D] = true;
 			break;
 		}
 	}
@@ -117,20 +128,19 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 		switch (key)
 		{
 		case GLFW_KEY_W:
-			//printf("W released\n");
 			keys[Key::W] = false;
 			break;
 
 		case GLFW_KEY_S:
-			printf("S released\n");
+			keys[Key::S] = false;
 			break;
 
 		case GLFW_KEY_A:
-			printf("A released\n");
+			keys[Key::A] = false;
 			break;
 
 		case GLFW_KEY_D:
-			printf("D released\n");
+			keys[Key::D] = false;
 			break;
 		}
 	}
