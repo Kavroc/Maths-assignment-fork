@@ -75,13 +75,16 @@ void myUpdate(GLFWwindow* window, double tDelta)
 	static float playerSpeed = 1.0f; // Distance per second
 	static float playerRotation = 5.0f; // Rotation per second
 
-	float direction = exp(player->orientation);
+	float directionX = cos(player->orientation);
+	float directionY = sin(player->orientation);
 
 	if (keys.test(Key::W) == true) {
-		player->position += playerSpeed * (float)tDelta;
+		player->position.x += directionX * (float)tDelta;
+		player->position.y += directionY * (float)tDelta;
 	}
 	else if (keys.test(Key::S) == true) {
-		player->position.y -= playerSpeed * (float)tDelta;
+		player->position.x -= directionX * (float)tDelta;
+		player->position.y -= directionY * (float)tDelta;
 	}
 	else if (keys.test(Key::A) == true) {
 		player->orientation += playerRotation * (float)tDelta;
@@ -102,7 +105,6 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 		case GLFW_KEY_ESCAPE:
 			// If escape was pressed, tell GLFW we want to close the window (and quit)
 			glfwSetWindowShouldClose(window, true);
-			break;
 		
 		case GLFW_KEY_W:
 			keys[Key::W] = true;
