@@ -2,12 +2,20 @@
 #include "Keys.h"
 #include "Player.h"
 #include "Enemy.h"
+#include "Emitter.h"
+//#include "glPrint.h"
 
 // Function prototypes
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
+void deleteSnowflakes(GLFWwindow* window, double tDelta);
+//void myRender(GLFWwindow* window);
 std::bitset<5> keys;
 
 // Global Variables
+glm::vec2 gravity = glm::vec2(0.0f, -0.005f);
+
+GLuint myFontNormal = 0;
+GLuint myFontUnderline = 0;
 
 
 int main(void) {
@@ -21,6 +29,13 @@ int main(void) {
 		fprintf(stderr, "Cannot setup game window!!!\n");
 		return initResult; // exit if setup failed
 	}
+
+	//myFontNormal = glBuildFont(L"Consolas", 24);
+	//myFontUnderline = glBuildFont(L"Aptos", 24, GLFONT_STYLE::BOLD | GLFONT_STYLE::UNDERLINE);
+
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glDepthFunc(GL_ALWAYS);
 
 	//
 	// Setup game scene objects here
@@ -44,10 +59,16 @@ int main(void) {
 	addObject("enemy2", enemy2);
 	addObject("enemy3", enemy3);
 
+	Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
+
+	addObject("emitter", emitter);
+
 	//
 	// Set callback functions
 	//
 	setKeyboardHandler(myKeyboardHandler);
+	setUpdateFunction(deleteSnowflakes, false);
+	//setRenderFunction(myRender);
 	listGameObjectKeys();
 	listObjectCounts();
 
@@ -60,44 +81,6 @@ int main(void) {
 	// return success :)
 	return 0;
 }
-
-/*
-
-void myUpdate(GLFWwindow* window, double tDelta)
-{
-	GameObjectCollection enemies = getObjectCollection("enemy");
-
-	for (int i = 0; i < enemies.objectCount; i++)
-	{
-		enemies.objectArray[i]->position.y = sinf(enemyPhase[i]); // Assume phase is stored in radians so no conversion needed
-
-		enemyPhase[i] += enemyPhaseVelocity[i] * tDelta;
-	}
-
-
-	static float playerSpeed = 1.0f; // Distance per second
-	static float playerRotation = 5.0f; // Rotation per second
-
-	float directionX = cos(player->orientation);
-	float directionY = sin(player->orientation);
-
-	if (keys.test(Key::W) == true) {
-		player->position.x += directionX * (float)tDelta;
-		player->position.y += directionY * (float)tDelta;
-	}
-	else if (keys.test(Key::S) == true) {
-		player->position.x -= directionX * (float)tDelta;
-		player->position.y -= directionY * (float)tDelta;
-	}
-	else if (keys.test(Key::A) == true) {
-		player->orientation += playerRotation * (float)tDelta;
-	}
-	else if (keys.test(Key::D) == true) {
-		player->orientation -= playerRotation * (float)tDelta;
-	}
-}
-
-*/
 
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
@@ -152,3 +135,24 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 		}
 	}
 }
+
+void deleteSnowflakes(GLFWwindow* window, double tDelta)
+{
+	GameObjectCollection snowflakes = getObjectCollection("snowflakes");
+
+	for (int i = 0; i < snowflakes.objectCount; i++)
+	{
+		if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f))
+		{
+			deleteObject(snowflakes.objectArray[i]);
+		}
+	}
+}
+
+//void myRender(GLFWwindow* window)
+//{
+//	glSetCurrentFont(myFontUnderline);
+//	glColor3f(1.0f, 1.0f, 1.0f);
+//	glRasterPos2f(0.0f, 0.0f);
+//	glPrint("Hello, world");
+//}
