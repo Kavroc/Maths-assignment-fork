@@ -2,17 +2,18 @@
 #include "Keys.h"
 #include "Player.h"
 #include "Enemy.h"
-#include "Emitter.h"
+#include "Asteroids.h"
+//#include "Emitter.h"
 //#include "glPrint.h"
 
 // Function prototypes
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
-void deleteSnowflakes(GLFWwindow* window, double tDelta);
+//void deleteSnowflakes(GLFWwindow* window, double tDelta);
 //void myRender(GLFWwindow* window);
-std::bitset<5> keys;
+std::bitset<9> keys;
 
 // Global Variables
-glm::vec2 gravity = glm::vec2(0.0f, -0.005f);
+glm::vec2 gravity = glm::vec2(0.0f, 0.0f);
 
 GLuint myFontNormal = 0;
 GLuint myFontUnderline = 0;
@@ -49,25 +50,32 @@ int main(void) {
 
 	GLuint enemyTexture = loadTexture("Resources\\Textures\\alien01.png");
 
-	Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(45.0f));
+	//Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(45.0f));
 	
-	Enemy* enemy2 = new Enemy(glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(90.0f));
+	//Enemy* enemy2 = new Enemy(glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(90.0f));
 
-	Enemy* enemy3 = new Enemy(glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(60.0f));
+	//Enemy* enemy3 = new Enemy(glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(60.0f));
+	 
+	//addObject("enemy1", enemy1);
+	//addObject("enemy2", enemy2);
+	//addObject("enemy3", enemy3);
 
-	addObject("enemy1", enemy1);
-	addObject("enemy2", enemy2);
-	addObject("enemy3", enemy3);
+	GLuint asteroidTexture = loadTexture("Resources\\Textures\\asteroid.png");
 
-	Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
+	Asteroids* asteroid = new Asteroids(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), asteroidTexture, glm::vec2(1.0f, 0.0f), 1.0f, 1.0f);
 
-	addObject("emitter", emitter);
+	addObject("asteroid", asteroid);
+
+
+	//Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
+
+	//addObject("emitter", emitter);
 
 	//
 	// Set callback functions
 	//
 	setKeyboardHandler(myKeyboardHandler);
-	setUpdateFunction(deleteSnowflakes, false);
+	//setUpdateFunction(deleteSnowflakes, false);
 	//setRenderFunction(myRender);
 	listGameObjectKeys();
 	listObjectCounts();
@@ -98,16 +106,36 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			keys[Key::W] = true;
 			break;
 
+		case GLFW_KEY_UP:
+			keys[Key::UP] = true;
+			break;
+
 		case GLFW_KEY_S:
 			keys[Key::S] = true;
+			break;
+
+		case GLFW_KEY_DOWN:
+			keys[Key::DOWN] = true;
 			break;
 
 		case GLFW_KEY_A:
 			keys[Key::A] = true;
 			break;
 
+		case GLFW_KEY_LEFT:
+			keys[Key::LEFT] = true;
+			break;
+
 		case GLFW_KEY_D:
 			keys[Key::D] = true;
+			break;
+
+		case GLFW_KEY_RIGHT:
+			keys[Key::RIGHT] = true;
+			break;
+
+		case GLFW_KEY_SPACE:
+			keys[Key::SPACE] = true;
 			break;
 		}
 	}
@@ -121,33 +149,53 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			keys[Key::W] = false;
 			break;
 
+		case GLFW_KEY_UP:
+			keys[Key::UP] = false;
+			break;
+
 		case GLFW_KEY_S:
 			keys[Key::S] = false;
+			break;
+
+		case GLFW_KEY_DOWN:
+			keys[Key::DOWN] = false;
 			break;
 
 		case GLFW_KEY_A:
 			keys[Key::A] = false;
 			break;
 
+		case GLFW_KEY_LEFT:
+			keys[Key::LEFT] = false;
+			break;
+
 		case GLFW_KEY_D:
 			keys[Key::D] = false;
+			break;
+
+		case GLFW_KEY_RIGHT:
+			keys[Key::RIGHT] = false;
+			break;
+
+		case GLFW_KEY_SPACE:
+			keys[Key::SPACE] = false;
 			break;
 		}
 	}
 }
 
-void deleteSnowflakes(GLFWwindow* window, double tDelta)
-{
-	GameObjectCollection snowflakes = getObjectCollection("snowflakes");
-
-	for (int i = 0; i < snowflakes.objectCount; i++)
-	{
-		if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f))
-		{
-			deleteObject(snowflakes.objectArray[i]);
-		}
-	}
-}
+//void deleteSnowflakes(GLFWwindow* window, double tDelta)
+//{
+//	GameObjectCollection snowflakes = getObjectCollection("snowflakes");
+//
+//	for (int i = 0; i < snowflakes.objectCount; i++)
+//	{
+//		if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f))
+//		{
+//			deleteObject(snowflakes.objectArray[i]);
+//		}
+//	}
+//}
 
 //void myRender(GLFWwindow* window)
 //{

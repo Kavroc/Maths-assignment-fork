@@ -4,7 +4,7 @@
 #include <bitset>
 
 extern glm::vec2 gravity;
-extern std::bitset<5> keys;
+extern std::bitset<9> keys;
 
 
 Player::Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, float mass) :GameObject2D(initPosition, initOrientation, initSize, initTextureID)
@@ -24,21 +24,21 @@ void Player::update(double tDelta)
 	directionY = sin(orientation);
 
 	// Accumulate forces
-	if (keys.test(Key::W) == true)
+	if (keys.test(Key::W) == true || keys.test(Key::UP) == true)
 	{
 		F.x += directionX * thrust;
 		F.y += directionY * thrust;
 	}
-	if (keys.test(Key::S) == true)
+	if (keys.test(Key::S) == true || keys.test(Key::DOWN) == true)
 	{
 		F.x += -directionX * thrust;
 		F.y += -directionY * thrust;
 	}
-	if (keys.test(Key::A) == true)
+	if (keys.test(Key::A) == true || keys.test(Key::LEFT) == true)
 	{
 		orientation += 5 * (float)tDelta;
 	}
-	if (keys.test(Key::D) == true)
+	if (keys.test(Key::D) == true || keys.test(Key::RIGHT) == true)
 	{
 		orientation -= 5 * (float)tDelta;
 	}

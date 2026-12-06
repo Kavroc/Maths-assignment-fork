@@ -15,5 +15,4 @@ public:
 	Snowflake(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, float mass, float angleChangePerSecond);
 
 	void update(double tDelta) override;
-
 };
