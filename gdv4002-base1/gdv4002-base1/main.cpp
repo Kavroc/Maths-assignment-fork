@@ -3,12 +3,12 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "Asteroids.h"
-//#include "Emitter.h"
+#include "Emitter.h"
 //#include "glPrint.h"
 
 // Function prototypes
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
-//void deleteSnowflakes(GLFWwindow* window, double tDelta);
+void deleteSnowflakes(GLFWwindow* window, double tDelta);
 //void myRender(GLFWwindow* window);
 std::bitset<9> keys;
 
@@ -60,22 +60,22 @@ int main(void) {
 	//addObject("enemy2", enemy2);
 	//addObject("enemy3", enemy3);
 
-	GLuint asteroidTexture = loadTexture("Resources\\Textures\\asteroid.png");
+	//GLuint asteroidTexture = loadTexture("Resources\\Textures\\asteroid.png");
 
-	Asteroids* asteroid = new Asteroids(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), asteroidTexture, glm::vec2(1.0f, 0.0f), 1.0f, 1.0f);
+	//Asteroids* asteroid = new Asteroids(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), asteroidTexture, glm::vec2(1.0f, 0.0f), 1.0f, 1.0f);
 
-	addObject("asteroid", asteroid);
+	//addObject("asteroid", asteroid);
 
 
-	//Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
+	Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
 
-	//addObject("emitter", emitter);
+	addObject("emitter", emitter);
 
 	//
 	// Set callback functions
 	//
 	setKeyboardHandler(myKeyboardHandler);
-	//setUpdateFunction(deleteSnowflakes, false);
+	setUpdateFunction(deleteSnowflakes, false);
 	//setRenderFunction(myRender);
 	listGameObjectKeys();
 	listObjectCounts();
@@ -184,18 +184,29 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 	}
 }
 
-//void deleteSnowflakes(GLFWwindow* window, double tDelta)
-//{
-//	GameObjectCollection snowflakes = getObjectCollection("snowflakes");
-//
-//	for (int i = 0; i < snowflakes.objectCount; i++)
-//	{
-//		if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f))
-//		{
-//			deleteObject(snowflakes.objectArray[i]);
-//		}
-//	}
-//}
+void deleteSnowflakes(GLFWwindow* window, double tDelta)
+{
+	GameObjectCollection player = getObjectCollection("player");
+	GameObjectCollection asteroids = getObjectCollection("asteroid");
+	
+	for (int i = 0; i < asteroids.objectCount; i++)
+	{
+		if (asteroids.objectArray[i]->position.x - player.objectArray[1]->position.x < 1.0f && asteroids.objectArray[i]->position.y - player.objectArray[1]->position.y < 1.0f)
+		{
+			//deleteObject("player");
+		}
+	}
+	
+	/*GameObjectCollection snowflakes = getObjectCollection("snowflakes");
+
+	for (int i = 0; i < snowflakes.objectCount; i++)
+	{
+		if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f))
+		{
+			deleteObject(snowflakes.objectArray[i]);
+		}
+	}*/
+}
 
 //void myRender(GLFWwindow* window)
 //{

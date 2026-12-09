@@ -1,6 +1,7 @@
 #include "Player.h"
 #include "Keys.h"
 #include "Engine.h"
+#include "Bullet.h"
 #include <bitset>
 
 extern glm::vec2 gravity;
@@ -12,10 +13,14 @@ Player::Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize
 	this->mass = mass;
 
 	velocity = glm::vec2(0.0f, 0.0f); // Default to 0 velocity
+
+	shootTimer = 0;
 }
 
 void Player::update(double tDelta)
 {
+	shootTimer += tDelta;
+
 	glm::vec2 F = glm::vec2(0.0f, 0.0f);
 
 	const float thrust = 2.0f;
@@ -42,25 +47,39 @@ void Player::update(double tDelta)
 	{
 		orientation -= 5 * (float)tDelta;
 	}
+	if (keys.test(Key::SPACE) == true)
+	{
+		if (shootTimer >= 0.5f)
+		{
+			bulletTexture = loadTexture("Resources\\Textures\\spaceBullet.png");
+
+			Bullet* bullet = new Bullet(position, orientation, glm::vec2(0.25f, 0.25f), bulletTexture, velocity, mass);
+
+			addObject("bullet", bullet);
+
+			shootTimer = 0;
+		}
+	}
 
 	F += gravity;
 
 	// Add impulse force
-	if (position.y < -getViewplaneHeight() / 2.0f)
+
+	if (position.y < (-getViewplaneHeight() / 2.0f) - 0.25f)
 	{
-		F += glm::vec2(0.0f, 10.0f);
+		position.y += getViewplaneHeight() + 0.75f;
 	}
-	if (position.y > getViewplaneHeight() / 2.0f)
+	if (position.y > getViewplaneHeight() / 2.0f + 0.25f)
 	{
-		F += glm::vec2(0.0f, -10.0f);
+		position.y += -getViewplaneHeight() - 0.75f;
 	}
-	if (position.x < -getViewplaneHeight() / 2.0f)
+	if (position.x < -getViewplaneWidth() / 2.0f - 0.25f)
 	{
-		F += glm::vec2(10.0f, 0.0f);
+		position.x += getViewplaneWidth() + 0.75f;
 	}
-	if (position.x > getViewplaneHeight() / 2.0f)
+	if (position.x > getViewplaneWidth() / 2.0f + 0.25f)
 	{
-		F += glm::vec2(-10.0f, 0.0f);
+		position.x += -getViewplaneHeight() - 0.75f;
 	}
 
 	// Calculate acceleration. If F = M*A, A = F/M

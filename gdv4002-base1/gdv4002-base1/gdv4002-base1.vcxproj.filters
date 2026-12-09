@@ -90,6 +90,9 @@
     <ClCompile Include="Asteroids.cpp">
       <Filter>Classes</Filter>
     </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>Classes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine.h">
@@ -161,6 +164,9 @@
     <ClInclude Include="Asteroids.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Libs\imgui\imgui.natstepfilter">
@@ -201,6 +207,9 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="Resources\Textures\Asteroid.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Resources\Textures\SpaceBullet.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

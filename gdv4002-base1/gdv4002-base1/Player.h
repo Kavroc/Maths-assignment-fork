@@ -7,12 +7,13 @@
 class Player : public GameObject2D
 {
 private:
-	float mass;
+	float mass, shootTimer, directionX, directionY, bulletX, bulletY;
 	glm::vec2 velocity;
-	float directionX;
-	float directionY;
+	GLuint bulletTexture;
 public:
 	Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, float mass);
 
 	void update(double tDelta) override;
+
+	//static float bulletOrientation;
 };

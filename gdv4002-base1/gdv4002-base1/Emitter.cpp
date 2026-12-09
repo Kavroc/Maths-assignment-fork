@@ -1,6 +1,7 @@
 #include "Emitter.h"
 #include "Engine.h"
 #include "Snowflake.h"
+#include "Asteroids.h"
 
 using namespace std;
 
@@ -13,8 +14,9 @@ Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInter
 
 	for (int i = 0; i < 8; i++)
 	{
-		string path = "Resources\\Textures\\Snow\\snowflake" + to_string(i + 1) + string(".png");
-		snowflakes[i] = loadTexture(path.c_str());
+	//	string path = "Resources\\Textures\\Snow\\snowflake" + to_string(i + 1) + string(".png");
+	//	snowflakes[i] = loadTexture(path.c_str());
+		snowflakes[i] = loadTexture("Resources\\Textures\\Asteroid.png");
 	}
 
 	// Obtain a seed for the random number engine
@@ -26,7 +28,7 @@ Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInter
 	spriteDist = uniform_int_distribution<int>(0, 7);
 	normDist = uniform_real_distribution<float>(-1.0f, 1.0f);
 	massDist = uniform_real_distribution<float>(0.005f, 0.08f);
-	scaleDist = uniform_real_distribution<float>(0.02f, 0.1f);
+	scaleDist = uniform_real_distribution<float>(0.25f, 0.5f);
 }
 
 void Emitter::render()
@@ -38,7 +40,7 @@ void Emitter::update(double tDelta)
 {
 	emitCounter += (float)tDelta;
 
-	while (emitCounter >= emitTimeInterval)
+	while (emitCounter >= emitTimeInterval && particleNumber < 5)
 	{
 		emitCounter -= emitTimeInterval;
 
@@ -50,9 +52,11 @@ void Emitter::update(double tDelta)
 		int spriteIndex = spriteDist(gen);
 
 
-		Snowflake* s1 = new Snowflake(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], mass, rotationSpeed);
+		//Snowflake* s1 = new Snowflake(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], mass, rotationSpeed);
+		Asteroids* s1 = new Asteroids(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], glm::vec2(0.0f, 0.0f), mass, rotationSpeed);
 
-		string key = string("snowflake");
+		//string key = string("snowflake");
+		string key = string("asteroid");
 
 		if (particleNumber > 0)
 		{
