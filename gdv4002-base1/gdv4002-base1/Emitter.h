@@ -8,7 +8,7 @@ class Emitter : public GameObject2D
 private:
 	float emitTimeInterval;
 	float emitCounter;
-	unsigned long long particleNumber;
+	
 	GLuint snowflakes[8];
 	std::mt19937 gen;
 	std::uniform_int_distribution<int> spriteDist;
@@ -17,6 +17,7 @@ private:
 
 public:
 	Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInterval);
+	unsigned long long particleNumber;
 
 	void update(double tDelta) override;
 	void render() override;

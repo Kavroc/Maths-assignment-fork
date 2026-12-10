@@ -18,6 +18,8 @@ glm::vec2 gravity = glm::vec2(0.0f, 0.0f);
 GLuint myFontNormal = 0;
 GLuint myFontUnderline = 0;
 
+Emitter* emitter = nullptr;
+
 
 int main(void) {
 
@@ -67,7 +69,7 @@ int main(void) {
 	//addObject("asteroid", asteroid);
 
 
-	Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
+	emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
 
 	addObject("emitter", emitter);
 
@@ -186,16 +188,72 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 
 void deleteSnowflakes(GLFWwindow* window, double tDelta)
 {
-	GameObjectCollection player = getObjectCollection("player");
+	GameObject2D* player = getObject("player");
+	if (player == nullptr)
+	{
+		return;
+	}
 	GameObjectCollection asteroids = getObjectCollection("asteroid");
+	GameObjectCollection bullets = getObjectCollection("bullet");
 	
 	for (int i = 0; i < asteroids.objectCount; i++)
 	{
-		if (asteroids.objectArray[i]->position.x - player.objectArray[1]->position.x < 1.0f && asteroids.objectArray[i]->position.y - player.objectArray[1]->position.y < 1.0f)
+		if (asteroids.objectArray[i] == nullptr)
 		{
-			//deleteObject("player");
+			continue;
+		}
+
+		if (asteroids.objectArray[i]->position.x - player->position.x < 0.2f && asteroids.objectArray[i]->position.x - player->position.x > 0.0f && asteroids.objectArray[i]->position.y - player->position.y < 0.2f && asteroids.objectArray[i]->position.y - player->position.y > 0.0f)
+		{
+			deleteObject(player);
+		}
+
+		emitter->particleNumber = 1;
+
+		printf(" ");
+
+		//for (int b = 0; b < bullets.objectCount; b++)
+		//{
+		//	if (bullets.objectArray[b] == nullptr)
+		//	{
+		//		continue;
+		//	}
+
+		//	if (asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x < 0.3f && asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x > 0.0f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y < 0.3f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y > 0.0f)
+		//	{
+		//		GameObject2D* emitter = getObject("emitter");
+		//	//	emitter->particleNumber -= 1;
+		//		deleteObject(asteroids.objectArray[i]);
+		//		deleteObject(bullets.objectArray[b]);
+		//	}
+		//}
+	}
+
+	for (int b = 0; b < bullets.objectCount; b++)
+	{
+		if (bullets.objectArray[b] == nullptr)
+		{
+			continue;
+		}
+
+		if (bullets.objectArray[b]->position.y < (-getViewplaneHeight() / 2.0f) - 0.25f)
+		{
+			deleteObject(bullets.objectArray[b]);
+		}
+		if (bullets.objectArray[b]->position.y > getViewplaneHeight() / 2.0f + 0.25f)
+		{
+			deleteObject(bullets.objectArray[b]);
+		}
+		if (bullets.objectArray[b]->position.x < -getViewplaneWidth() / 2.0f - 0.25f)
+		{
+			deleteObject(bullets.objectArray[b]);
+		}
+		if (bullets.objectArray[b]->position.x > getViewplaneWidth() / 2.0f + 0.25f)
+		{
+			deleteObject(bullets.objectArray[b]);
 		}
 	}
+
 	
 	/*GameObjectCollection snowflakes = getObjectCollection("snowflakes");
 

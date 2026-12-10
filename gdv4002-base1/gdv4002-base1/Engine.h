@@ -8,6 +8,7 @@
 #include "GUObject.h"
 #include "GUClock.h"
 #include "GameObject2D.h"
+#include "Emitter.h"
 #include <stdio.h>
 #include <assert.h>
 #include <math.h>
@@ -107,6 +108,7 @@ GameObject2D* addObject(const char* name, GameObject2D* newObject);
 
 // getObject returns the (singular) object with the *exact* key match
 GameObject2D* getObject(const char* key);
+Emitter* getEmitter(const char* key);
 GameObjectCollection getObjectCollection(const char* key);
 
 // Delete the game object with key 'key' and return true if successful, false otherwise.  This matches key *exactly*, it does not do a partial match

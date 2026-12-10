@@ -28,21 +28,20 @@ void Bullet::update(double tDelta)
 
 	
 
-
 	//if (position.y < (-getViewplaneHeight() / 2.0f) - 0.25f)
 	//{
-	//	Bullet::~Bullet();
+	//	deleteObject(this);
 	//}
 	//if (position.y > getViewplaneHeight() / 2.0f + 0.25f)
 	//{
-	//	Bullet::~Bullet();
+	//	deleteObject(this);
 	//}
 	//if (position.x < -getViewplaneWidth() / 2.0f - 0.25f)
 	//{
-	//	Bullet::~Bullet();
+	//	deleteObject(this);
 	//}
 	//if (position.x > getViewplaneWidth() / 2.0f + 0.25f)
 	//{
-	//	Bullet::~Bullet();
+	//	deleteObject(this);
 	//}
 }
