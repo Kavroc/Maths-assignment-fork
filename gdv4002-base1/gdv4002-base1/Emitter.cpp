@@ -22,7 +22,7 @@ Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInter
 	// Obtain a seed for the random number engine
 	random_device rd;
 
-	// Standard mersenne_twister_engine seeded with rd() - mt19937 is a high-quality pseudo-random number generator
+
 	gen = mt19937(rd());
 
 	spriteDist = uniform_int_distribution<int>(0, 7);
@@ -52,19 +52,10 @@ void Emitter::update(double tDelta)
 		int spriteIndex = spriteDist(gen);
 
 
-		//Snowflake* s1 = new Snowflake(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], mass, rotationSpeed);
 		Asteroids* s1 = new Asteroids(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], glm::vec2(0.0f, 0.0f), mass, rotationSpeed);
 
-		//string key = string("snowflake");
-		string key = string("asteroid");
-
-		if (particleNumber > 0)
-		{
-			key += to_string(particleNumber);
-		}
+		addObject("asteroid", s1);
 
 		particleNumber++;
-
-		addObject(key.c_str(), s1);
 	}
 }

@@ -44,23 +44,11 @@ int main(void) {
 	// Setup game scene objects here
 	//
 
-	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
+	GLuint playerTexture = loadTexture("Resources\\Textures\\PlayerShip.png");
 
 	Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f);
 
 	addObject("player", mainPlayer);
-
-	GLuint enemyTexture = loadTexture("Resources\\Textures\\alien01.png");
-
-	//Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(45.0f));
-	
-	//Enemy* enemy2 = new Enemy(glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(90.0f));
-
-	//Enemy* enemy3 = new Enemy(glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(60.0f));
-	 
-	//addObject("enemy1", enemy1);
-	//addObject("enemy2", enemy2);
-	//addObject("enemy3", enemy3);
 
 	//GLuint asteroidTexture = loadTexture("Resources\\Textures\\asteroid.png");
 
@@ -208,25 +196,20 @@ void deleteSnowflakes(GLFWwindow* window, double tDelta)
 			deleteObject(player);
 		}
 
-		emitter->particleNumber = 1;
+		for (int b = 0; b < bullets.objectCount; b++)
+		{
+			if (bullets.objectArray[b] == nullptr)
+			{
+				continue;
+			}
 
-		printf(" ");
-
-		//for (int b = 0; b < bullets.objectCount; b++)
-		//{
-		//	if (bullets.objectArray[b] == nullptr)
-		//	{
-		//		continue;
-		//	}
-
-		//	if (asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x < 0.3f && asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x > 0.0f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y < 0.3f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y > 0.0f)
-		//	{
-		//		GameObject2D* emitter = getObject("emitter");
-		//	//	emitter->particleNumber -= 1;
-		//		deleteObject(asteroids.objectArray[i]);
-		//		deleteObject(bullets.objectArray[b]);
-		//	}
-		//}
+			if (asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x < 0.3f && asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x > 0.0f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y < 0.3f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y > 0.0f)
+			{
+				emitter->particleNumber -= 1;
+				deleteObject(asteroids.objectArray[i]);
+				deleteObject(bullets.objectArray[b]);
+			}
+		}
 	}
 
 	for (int b = 0; b < bullets.objectCount; b++)

@@ -93,25 +93,4 @@ void Player::update(double tDelta)
 	// Intergrate to get new position
 
 	position += velocity * (float)tDelta;
-
-
-
-	
-
-	//if (keys.test(Key::W) == true)
-	//{
-	//	position.x += directionX * speed * (float)tDelta;
-	//	position.y += directionY * speed * (float)tDelta;
-	//}
-	//if (keys.test(Key::S) == true)
-	//{
-	//	position.x -= directionX * speed * (float)tDelta;
-	//	position.y -= directionY * speed * (float)tDelta;
-	//}
-	//if (keys.test(Key::A) == true)
-	//{
-	//}
-	//if (keys.test(Key::D) == true)
-	//{
-	//}
 }

@@ -23,25 +23,5 @@ void Bullet::update(double tDelta)
 
 	velocity += acceleration * (float)tDelta;
 
-	position += velocity * (float)tDelta;
-
-
-	
-
-	//if (position.y < (-getViewplaneHeight() / 2.0f) - 0.25f)
-	//{
-	//	deleteObject(this);
-	//}
-	//if (position.y > getViewplaneHeight() / 2.0f + 0.25f)
-	//{
-	//	deleteObject(this);
-	//}
-	//if (position.x < -getViewplaneWidth() / 2.0f - 0.25f)
-	//{
-	//	deleteObject(this);
-	//}
-	//if (position.x > getViewplaneWidth() / 2.0f + 0.25f)
-	//{
-	//	deleteObject(this);
-	//}
+	position += velocity * 3.0f * (float)tDelta;
 }
