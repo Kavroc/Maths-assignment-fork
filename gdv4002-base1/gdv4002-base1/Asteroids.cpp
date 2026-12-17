@@ -5,7 +5,7 @@ extern glm::vec2 gravity;
 
 using namespace std;
 
-Asteroids::Asteroids(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, glm::vec2 initVelocity, float mass, float angleChangePerSecond) : GameObject2D(initPosition, initOrientation, initSize, initTextureID)
+Asteroids::Asteroids(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, glm::vec2 initVelocity, float mass, float angleChangePerSecond) : GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive)
 {
 	this->mass = mass;
 
@@ -24,31 +24,34 @@ Asteroids::Asteroids(glm::vec2 initPosition, float initOrientation, glm::vec2 in
 
 void Asteroids::update(double tDelta)
 {
-	glm::vec2 F = gravity;
-
-	glm::vec2 acceleration = F * (1.0f / mass);
-
-	velocity += acceleration * (float)tDelta;
-
-	position += velocity * (float)tDelta;
-
-	orientation += angleChangePerSecond * (float)tDelta;
-
-	//Wrapping
-	if (position.y < (-getViewplaneHeight() / 2.0f) - 0.25f)
+	if (active)
 	{
-		position.y += getViewplaneHeight() + 0.75f;
-	}
-	if (position.y > getViewplaneHeight() / 2.0f + 0.25f)
-	{
-		position.y += -getViewplaneHeight() - 0.75f;
-	}
-	if (position.x < -getViewplaneWidth() / 2.0f - 0.25f)
-	{
-		position.x += getViewplaneWidth() + 0.75f;
-	}
-	if (position.x > getViewplaneWidth() / 2.0f + 0.25f)
-	{
-		position.x += -getViewplaneHeight() - 0.75f;
+		glm::vec2 F = gravity;
+
+		glm::vec2 acceleration = F * (1.0f / mass);
+
+		velocity += acceleration * (float)tDelta;
+
+		position += velocity * (float)tDelta;
+
+		orientation += angleChangePerSecond * (float)tDelta;
+
+		//Wrapping
+		if (position.y < (-getViewplaneHeight() / 2.0f) - 0.25f)
+		{
+			position.y += getViewplaneHeight() + 0.75f;
+		}
+		if (position.y > getViewplaneHeight() / 2.0f + 0.25f)
+		{
+			position.y += -getViewplaneHeight() - 0.75f;
+		}
+		if (position.x < -getViewplaneWidth() / 2.0f - 0.25f)
+		{
+			position.x += getViewplaneWidth() + 0.75f;
+		}
+		if (position.x > getViewplaneWidth() / 2.0f + 0.25f)
+		{
+			position.x += -getViewplaneHeight() - 0.75f;
+		}
 	}
 }

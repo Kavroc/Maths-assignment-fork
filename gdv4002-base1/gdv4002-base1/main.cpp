@@ -4,6 +4,7 @@
 #include "Enemy.h"
 #include "Asteroids.h"
 #include "Emitter.h"
+#include "Bullet.h"
 //#include "glPrint.h"
 
 // Function prototypes
@@ -20,6 +21,7 @@ GLuint myFontUnderline = 0;
 
 Emitter* emitter = nullptr;
 
+GLuint bullets[10];
 
 int main(void) {
 
@@ -46,7 +48,7 @@ int main(void) {
 
 	GLuint playerTexture = loadTexture("Resources\\Textures\\PlayerShip.png");
 
-	Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f);
+	Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, true, 1.0f);
 
 	addObject("player", mainPlayer);
 
@@ -60,6 +62,20 @@ int main(void) {
 	emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneHeight() / 2.0f, 0.0f), 0.05f);
 
 	addObject("emitter", emitter);
+
+	GLuint bulletTexture = loadTexture("Resources\\Textures\\spaceBullet.png");
+
+	Bullet* bullet = new Bullet(glm::vec2(100.0f, 0.0f), 0.0f, glm::vec2(0.25f, 0.25f), bulletTexture, false, glm::vec2(0.0f, 0.0f), 1.0f);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
+	addObject("bullet", bullet);
 
 	//
 	// Set callback functions
@@ -193,7 +209,9 @@ void deleteSnowflakes(GLFWwindow* window, double tDelta)
 
 		if (asteroids.objectArray[i]->position.x - player->position.x < 0.2f && asteroids.objectArray[i]->position.x - player->position.x > 0.0f && asteroids.objectArray[i]->position.y - player->position.y < 0.2f && asteroids.objectArray[i]->position.y - player->position.y > 0.0f)
 		{
-			deleteObject(player);
+			//deleteObject(player);
+			player->active = false;
+			player->position = glm::vec2(100.0f, 0.0f);
 		}
 
 		for (int b = 0; b < bullets.objectCount; b++)
@@ -205,9 +223,15 @@ void deleteSnowflakes(GLFWwindow* window, double tDelta)
 
 			if (asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x < 0.3f && asteroids.objectArray[i]->position.x - bullets.objectArray[b]->position.x > 0.0f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y < 0.3f && asteroids.objectArray[i]->position.y - bullets.objectArray[b]->position.y > 0.0f)
 			{
-				emitter->particleNumber -= 1;
-				deleteObject(asteroids.objectArray[i]);
-				deleteObject(bullets.objectArray[b]);
+				//emitter->particleNumber -= 1;
+				//deleteObject(bullets.objectArray[b]);
+				//deleteObject(asteroids.objectArray[i]);
+
+				bullets.objectArray[b]->active = false;
+				bullets.objectArray[b]->position = glm::vec2(100.0f, 0.0f);
+
+				asteroids.objectArray[i]->active = false;
+				asteroids.objectArray[i]->position = glm::vec2(-100.0f, 0.0f);
 			}
 		}
 	}
@@ -221,19 +245,27 @@ void deleteSnowflakes(GLFWwindow* window, double tDelta)
 
 		if (bullets.objectArray[b]->position.y < (-getViewplaneHeight() / 2.0f) - 0.25f)
 		{
-			deleteObject(bullets.objectArray[b]);
+			//deleteObject(bullets.objectArray[b]);
+			bullets.objectArray[b]->active = false;
+			bullets.objectArray[b]->position = glm::vec2(100.0f, 0.0f);
 		}
 		if (bullets.objectArray[b]->position.y > getViewplaneHeight() / 2.0f + 0.25f)
 		{
-			deleteObject(bullets.objectArray[b]);
+			//deleteObject(bullets.objectArray[b]);
+			bullets.objectArray[b]->active = false;
+			bullets.objectArray[b]->position = glm::vec2(100.0f, 0.0f);
 		}
 		if (bullets.objectArray[b]->position.x < -getViewplaneWidth() / 2.0f - 0.25f)
 		{
-			deleteObject(bullets.objectArray[b]);
+			//deleteObject(bullets.objectArray[b]);
+			bullets.objectArray[b]->active = false;
+			bullets.objectArray[b]->position = glm::vec2(100.0f, 0.0f);
 		}
 		if (bullets.objectArray[b]->position.x > getViewplaneWidth() / 2.0f + 0.25f)
 		{
-			deleteObject(bullets.objectArray[b]);
+			//deleteObject(bullets.objectArray[b]);
+			bullets.objectArray[b]->active = false;
+			bullets.objectArray[b]->position = glm::vec2(100.0f, 0.0f);
 		}
 	}
 

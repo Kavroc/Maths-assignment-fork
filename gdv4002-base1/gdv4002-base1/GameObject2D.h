@@ -18,8 +18,10 @@ public:
 	// textureID for assigned "sprite" image
 	GLuint			textureID;
 
+	bool active = false;
+
 	GameObject2D();
-	GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID);
+	GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive);
 
 	virtual ~GameObject2D();
 

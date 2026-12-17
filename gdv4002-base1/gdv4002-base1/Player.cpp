@@ -8,7 +8,7 @@ extern glm::vec2 gravity;
 extern std::bitset<9> keys;
 
 
-Player::Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, float mass) :GameObject2D(initPosition, initOrientation, initSize, initTextureID)
+Player::Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, float mass) :GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive)
 {
 	this->mass = mass;
 
@@ -19,6 +19,8 @@ Player::Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize
 
 void Player::update(double tDelta)
 {
+	if (!active) return;
+
 	shootTimer += tDelta;
 
 	glm::vec2 F = glm::vec2(0.0f, 0.0f);
@@ -53,7 +55,7 @@ void Player::update(double tDelta)
 		{
 			bulletTexture = loadTexture("Resources\\Textures\\spaceBullet.png");
 
-			Bullet* bullet = new Bullet(position, orientation, glm::vec2(0.25f, 0.25f), bulletTexture, velocity, mass);
+			Bullet* bullet = new Bullet(position, orientation, glm::vec2(0.25f, 0.25f), bulletTexture, true, velocity, mass);
 
 			addObject("bullet", bullet);
 

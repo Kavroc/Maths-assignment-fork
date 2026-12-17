@@ -9,7 +9,7 @@ private:
 	glm::vec2 velocity;
 
 public:
-	Bullet(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, glm::vec2 initVelocity, float mass);
+	Bullet(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, glm::vec2 initVelocity, float mass);
 
 	//~Bullet();
 

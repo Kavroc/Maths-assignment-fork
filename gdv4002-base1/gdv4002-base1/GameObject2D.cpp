@@ -3,12 +3,13 @@
 GameObject2D::GameObject2D() {
 }
 
-GameObject2D::GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID) {
+GameObject2D::GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive) {
 
 	position = initPosition;
 	orientation = initOrientation;
 	size = initSize;
 	textureID = initTextureID;
+	active = initActive;
 }
 
 GameObject2D::~GameObject2D() {
@@ -62,47 +63,5 @@ bool increase = true;
 */
 void GameObject2D::update(double tDelta) 
 {
-	/*
-	float sz = 1.0f * tDelta;
-	orientation += 0.01f;
-
-
-	if (increase)
-	{
-		size += glm::vec2(sz, sz);
-		counter++;
-		
-		if (counter >= 100)
-		{
-			increase = false;
-		}
-	}
-	else
-	{
-		size -= glm::vec2(sz, sz);
-		counter--;
-		if (counter <= 0)
-		{
-			increase = true;
-		}
-	}
-
-	if (position.x >= -1 && position.y >= -1)
-	{
-		position -= glm::vec2(0, sz);
-	}
-	else if (position.x <= 1 && position.y <= -1)
-	{
-		position += glm::vec2(sz, 0);
-	}
-	else if (position.x >= 1 && position.y <= -1)
-	{
-		position += glm::vec2(0, sz);
-	}
-	else if (position.x >= 1 && position.y >= 1)
-	{
-		position -= glm::vec2(sz, 0);
-	}
-	*/
 
 }

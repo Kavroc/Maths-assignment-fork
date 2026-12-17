@@ -5,7 +5,7 @@
 
 using namespace std;
 
-Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInterval) : GameObject2D(initPosition, 0.0f, initSize, 0)
+Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInterval) : GameObject2D(initPosition, 0.0f, initSize, 0, true)
 {
 	this->emitTimeInterval = emitTimeInterval;
 	emitCounter = emitTimeInterval;
@@ -52,7 +52,7 @@ void Emitter::update(double tDelta)
 		int spriteIndex = spriteDist(gen);
 
 
-		Asteroids* s1 = new Asteroids(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], glm::vec2(0.0f, 0.0f), mass, rotationSpeed);
+		Asteroids* s1 = new Asteroids(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], true, glm::vec2(0.0f, 0.0f), mass, rotationSpeed);
 
 		addObject("asteroid", s1);
 

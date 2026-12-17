@@ -1,6 +1,6 @@
 #include "Enemy.h"
 
-Enemy::Enemy(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, float initPhase, float initPhaseVelocity) : GameObject2D(initPosition, initOrientation, initSize, initTextureID)
+Enemy::Enemy(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, float initPhase, float initPhaseVelocity) : GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive)
 {
 	phaseAngle = initPhase;
 	phaseVelocity = initPhaseVelocity;
