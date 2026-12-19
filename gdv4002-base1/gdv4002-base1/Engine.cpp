@@ -288,7 +288,7 @@ GameObject2D* addObject(const char* name, glm::vec2 initPosition, float initOrie
 	GLuint texture = loadTexture(texturePath, texProperties);
 
 	// Create new object
-	GameObject2D* newObject = new GameObject2D(initPosition, initOrientation, initSize, texture, true);
+	GameObject2D* newObject = new GameObject2D(initPosition, initOrientation, initSize, texture, true, true);
 
 	return addObject(name, newObject);
 

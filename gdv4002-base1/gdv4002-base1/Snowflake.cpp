@@ -2,7 +2,7 @@
 
 extern glm::vec2 gravity;
 
-Snowflake::Snowflake(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, float mass, float angleChangePerSecond) : GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive)
+Snowflake::Snowflake(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, bool initTriggered, float mass, float angleChangePerSecond) : GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive, initTriggered)
 {
 	this->mass = mass;
 	velocity = glm::vec2(0.0f, 0.0f);

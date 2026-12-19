@@ -19,9 +19,10 @@ public:
 	GLuint			textureID;
 
 	bool active = false;
+	bool triggered = false;
 
 	GameObject2D();
-	GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive);
+	GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, bool initTriggered);
 
 	virtual ~GameObject2D();
 

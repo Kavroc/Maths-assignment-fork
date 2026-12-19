@@ -16,7 +16,7 @@ private:
 	std::uniform_real_distribution<float> massDist, scaleDist;
 
 public:
-	Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInterval);
+	Emitter(glm::vec2 initPosition, glm::vec2 initSize, float emitTimeInterval, bool initTriggered);
 	unsigned long long particleNumber;
 
 	void update(double tDelta) override;

@@ -7,8 +7,7 @@
 extern glm::vec2 gravity;
 extern std::bitset<9> keys;
 
-
-Player::Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, float mass) :GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive)
+Player::Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, bool initTriggered, float mass) :GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive, initTriggered)
 {
 	this->mass = mass;
 
@@ -53,12 +52,25 @@ void Player::update(double tDelta)
 	{
 		if (shootTimer >= 0.5f)
 		{
-			bulletTexture = loadTexture("Resources\\Textures\\spaceBullet.png");
+			//bulletTexture = loadTexture("Resources\\Textures\\spaceBullet.png");
 
-			Bullet* bullet = new Bullet(position, orientation, glm::vec2(0.25f, 0.25f), bulletTexture, true, velocity, mass);
+			//Bullet* bullet = new Bullet(position, orientation, glm::vec2(0.25f, 0.25f), bulletTexture, true, velocity, mass);
 
-			addObject("bullet", bullet);
+			//addObject("bullet", bullet);
 
+			GameObjectCollection bullets = getObjectCollection("bullet");
+
+			for (int i = 0; i < bullets.objectCount; i++)
+			{
+				if (bullets.objectArray[i]->active == false)
+				{
+					bullets.objectArray[i]->position = position;
+					bullets.objectArray[i]->orientation = orientation;
+					bullets.objectArray[i]->size = glm::vec2(0.25f, 0.25f);
+					bullets.objectArray[i]->active = true;
+					bullets.objectArray[i]->triggered = false;
+				}
+			}
 			shootTimer = 0;
 		}
 	}

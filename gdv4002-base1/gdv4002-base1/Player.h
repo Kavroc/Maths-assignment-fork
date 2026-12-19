@@ -11,7 +11,7 @@ private:
 	glm::vec2 velocity;
 	GLuint bulletTexture;
 public:
-	Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, float mass);
+	Player(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, bool initTriggered, float mass);
 
 	void update(double tDelta) override;
 

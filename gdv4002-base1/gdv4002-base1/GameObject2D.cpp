@@ -3,13 +3,14 @@
 GameObject2D::GameObject2D() {
 }
 
-GameObject2D::GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive) {
+GameObject2D::GameObject2D(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, bool initTriggered) {
 
 	position = initPosition;
 	orientation = initOrientation;
 	size = initSize;
 	textureID = initTextureID;
 	active = initActive;
+	triggered = initTriggered;
 }
 
 GameObject2D::~GameObject2D() {

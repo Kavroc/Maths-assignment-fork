@@ -5,9 +5,11 @@ extern glm::vec2 gravity;
 
 using namespace std;
 
-Asteroids::Asteroids(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, glm::vec2 initVelocity, float mass, float angleChangePerSecond) : GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive)
+Asteroids::Asteroids(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, bool initTriggered, glm::vec2 initVelocity, float mass, float angleChangePerSecond) : GameObject2D(initPosition, initOrientation, initSize, initTextureID, initActive, initTriggered)
 {
 	this->mass = mass;
+
+	respawnTimer = 0.0f;
 
 	random_device rd;
 

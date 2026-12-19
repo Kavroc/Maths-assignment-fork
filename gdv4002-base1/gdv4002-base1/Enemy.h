@@ -10,7 +10,7 @@ private:
 	float phaseVelocity;
 
 public:
-	Enemy(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, float initPhase, float initPhaseVelocity);
+	Enemy(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTextureID, bool initActive, bool initTriggered, float initPhase, float initPhaseVelocity);
 
 	void update(double tDelta) override;
 };
